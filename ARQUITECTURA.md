@@ -39,6 +39,13 @@ Blog/
 
 ## 🔄 Flujo de la Aplicación
 
+### Estructura de páginas
+
+- `blog-auth/` para páginas de autenticación.
+- `pages/` para pantallas protegidas del blog.
+- `JS/` guarda la lógica de autenticación y posts.
+- `CSS/` contiene los estilos globales.
+
 ### 1. **Flujo de Autenticación**
 
 ```
