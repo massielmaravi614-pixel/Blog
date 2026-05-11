@@ -22,6 +22,8 @@ cd Blog
 
 ## 🎨 Páginas Principales
 
+> Nota: abre el proyecto con Live Server o un servidor local para evitar problemas con rutas relativas.
+
 | Página | URL | Descripción | Requiere Login |
 |--------|-----|-------------|---|
 | Login | `blog-auth/login.html` | Inicia sesión | ❌ |
