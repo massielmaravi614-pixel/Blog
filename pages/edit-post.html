@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear/Editar Post - Mi Blog</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+    <main class="container">
+        <section class="form-container">
+            <h1 id="titulo-pagina">Crear Nuevo Post</h1>
+            
+            <form id="postForm" class="form-post">
+                <div class="form-group">
+                    <label for="titulo">Título</label>
+                    <input 
+                        type="text" 
+                        id="titulo" 
+                        name="titulo" 
+                        placeholder="Título del post" 
+                        required
+                        maxlength="100"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="contenido">Contenido</label>
+                    <textarea 
+                        id="contenido" 
+                        name="contenido" 
+                        placeholder="Escribe tu contenido aquí..." 
+                        required
+                        minlength="10"
+                        maxlength="5000"
+                    ></textarea>
+                    <small id="charCount">0/5000 caracteres</small>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Guardar Post</button>
+                    <a href="./dashboard.html" class="btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="../JS/auth.js"></script>
+    <script src="../JS/storage.js"></script>
+    <script src="../JS/navbar.js"></script>
+    <script>
+        requireAuth();
+
+        let postIdEditando = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            postIdEditando = parseInt(params.get("id")) || null;
+            
+            const form = document.getElementById("postForm");
+            const tituloInput = document.getElementById("titulo");
+            const contenidoInput = document.getElementById("contenido");
+            const tituloPagina = document.getElementById("titulo-pagina");
+            
+            // Si es edición, cargar los datos del post
+            if (postIdEditando) {
+                const posts = getPosts();
+                const post = posts.find(p => p.id === postIdEditando);
+                
+                if (!post) {
+                    alert("Post no encontrado");
+                    window.location.href = "./dashboard.html";
+                    return;
+                }
+                
+                const usuarioActual = getUsuarioActual();
+                if (post.usuario !== usuarioActual) {
+                    alert("No tienes permiso para editar este post");
+                    window.location.href = "./dashboard.html";
+                    return;
+                }
+                
+                tituloInput.value = post.titulo;
+                contenidoInput.value = post.contenido;
+                tituloPagina.textContent = "Editar Post";
+                form.querySelector('button[type="submit"]').textContent = "Actualizar Post";
+            }
+            
+            // Contar caracteres
+            contenidoInput.addEventListener("input", (e) => {
+                const count = e.target.value.length;
+                document.getElementById("charCount").textContent = `${count}/5000 caracteres`;
+            });
+            
+            // Manejar envío del formulario
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                const titulo = tituloInput.value.trim();
+                const contenido = contenidoInput.value.trim();
+                
+                if (!titulo || !contenido) {
+                    alert("Por favor completa todos los campos");
+                    return;
+                }
+                
+                const usuarioActual = getUsuarioActual();
+                
+                if (postIdEditando) {
+                    // Editar post existente
+                    const resultado = actualizarPost(postIdEditando, titulo, contenido);
+                    if (resultado.success) {
+                        alert("Post actualizado exitosamente");
+                        window.location.href = `./view-post.html?id=${postIdEditando}`;
+                    } else {
+                        alert(resultado.mensaje);
+                    }
+                } else {
+                    // Crear nuevo post
+                    const resultado = crearPost(usuarioActual, titulo, contenido);
+                    if (resultado.success) {
+                        alert("Post creado exitosamente");
+                        window.location.href = "./dashboard.html";
+                    } else {
+                        alert(resultado.mensaje);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

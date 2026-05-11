@@ -1,0 +1,39 @@
+# Dependencias
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Configuración de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Archivos de compilación
+*.class
+*.pyc
+__pycache__/
+
+# Archivos temporales
+*.tmp
+*.temp
+.cache
+
+# Archivos de ambiente
+.env
+.env.local
+.env.*.local
+
+# Build
+dist/
+build/
+
+# Testing
+coverage/
+.nyc_output
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Mi Blog</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+    <main class="container">
+        <section class="form-container">
+            <h1>Crear Cuenta</h1>
+            
+            <form id="registerForm" class="form-auth">
+                <div class="form-group">
+                    <label for="usuario">Usuario</label>
+                    <input 
+                        type="text" 
+                        id="usuario" 
+                        name="usuario" 
+                        placeholder="Elige un nombre de usuario" 
+                        required
+                        minlength="3"
+                        maxlength="20"
+                    >
+                    <small>Mínimo 3 caracteres</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        id="correo" 
+                        name="correo" 
+                        placeholder="tu@correo.com" 
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Crea una contraseña segura" 
+                        required
+                        minlength="4"
+                    >
+                    <small>Mínimo 4 caracteres</small>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">Registrarse</button>
+            </form>
+            
+            <div class="form-footer">
+                <p>¿Ya tienes cuenta? <a href="./login.html">Inicia sesión aquí</a></p>
+            </div>
+        </section>
+    </main>
+    
+    <script src="../JS/auth.js"></script>
+</body>
+</html>

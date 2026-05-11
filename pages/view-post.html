@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver Post - Mi Blog</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+    <main class="container">
+        <div id="postDetalle"></div>
+    </main>
+
+    <script src="../JS/auth.js"></script>
+    <script src="../JS/storage.js"></script>
+    <script src="../JS/navbar.js"></script>
+    <script>
+        requireAuth();
+
+        const escapeHtml = (text) => {
+          const div = document.createElement("div");
+          div.textContent = text;
+          return div.innerHTML;
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const postId = parseInt(params.get("id"));
+            
+            if (!postId) {
+                window.location.href = "./dashboard.html";
+                return;
+            }
+            
+            const posts = getPosts();
+            const post = posts.find(p => p.id === postId);
+            
+            if (!post) {
+                alert("Post no encontrado");
+                window.location.href = "./dashboard.html";
+                return;
+            }
+            
+            const usuarioActual = getUsuarioActual();
+            const esAutor = post.usuario === usuarioActual;
+            
+            const html = `
+                <div class="post-detalle">
+                    <h1>${escapeHtml(post.titulo)}</h1>
+                    <div class="post-meta">
+                        <span>Por: <strong>${escapeHtml(post.usuario)}</strong></span>
+                        <span>Fecha: ${post.fecha}</span>
+                    </div>
+                    <div class="post-contenido">
+                        ${escapeHtml(post.contenido).replace(/\n/g, "<br>")}
+                    </div>
+                    <div class="post-acciones">
+                        <a href="./dashboard.html" class="btn-secondary">← Volver</a>
+                        ${esAutor ? `
+                            <a href="./edit-post.html?id=${post.id}" class="btn-warning">✏️ Editar</a>
+                            <button onclick="eliminarPostDetalle(${post.id})" class="btn-danger">🗑️ Eliminar</button>
+                        ` : ""}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById("postDetalle").innerHTML = html;
+        });
+        
+        const eliminarPostDetalle = (postId) => {
+            if (confirm("¿Estás seguro de que quieres eliminar este post?")) {
+                eliminarPost(postId);
+                alert("Post eliminado");
+                window.location.href = "./dashboard.html";
+            }
+        };
+    </script>
+</body>
+</html>

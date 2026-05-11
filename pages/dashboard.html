@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mi Blog</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+    <main class="container">
+        <section class="dashboard-header">
+            <h1>Panel de Control</h1>
+            <a href="./edit-post.html" class="btn-primary">+ Crear Nuevo Post</a>
+        </section>
+
+        <section class="posts-grid">
+            <div id="postsContainer"></div>
+        </section>
+    </main>
+
+    <script src="../JS/auth.js"></script>
+    <script src="../JS/storage.js"></script>
+    <script src="../JS/navbar.js"></script>
+    <script src="../JS/post.js"></script>
+    <script>
+        requireAuth();
+        document.addEventListener("DOMContentLoaded", mostrarPosts);
+    </script>
+</body>
+</html>

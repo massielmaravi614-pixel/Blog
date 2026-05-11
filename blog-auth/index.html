@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Blog</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+    <h1>Mi Blog</h1>
+    <nav>
+      <button onclick="cerrarSesion(); window.location.href='login.html';" class="btn-logout">Cerrar Sesión</button>
+    </nav>
+
+<form id="postForm">
+  <h2>Crear Nuevo Post</h2>
+  <input type="text" id="titulo" name="titulo" placeholder="Título" required>
+  <textarea id="contenido" name="contenido" placeholder="Contenido" required></textarea>
+  <button type="submit">Publicar</button>
+</form>
+
+<h2>Posts</h2>
+<div id="postsContainer"></div>
+
+<script src="../JS/auth.js"></script>
+<script src="../JS/storage.js"></script>
+<script src="../JS/post.js"></script>
+</body>
+</html>
