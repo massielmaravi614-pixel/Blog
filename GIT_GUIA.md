@@ -84,6 +84,12 @@ git commit -m "fix: proteger rutas que requieren autenticación"
 
 ## 🔄 Crear y Hacer Merge de Pull Requests
 
+### Checklist de Pull Request
+- Descripción clara de los cambios.
+- Validar que todos los enlaces funcionan.
+- Confirmar que no hay errores en la consola del navegador.
+- Verificar que los commits sean pequeños y descriptivos.
+
 ### Opción 1: Por GitHub (interfaz web)
 
 1. Sube tu rama a GitHub:
