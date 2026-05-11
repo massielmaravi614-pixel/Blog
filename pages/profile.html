@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Mi Blog</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+<body>
+    <main class="container">
+        <section class="profile-container">
+            <div id="profileInfo"></div>
+            
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <h3>Total de Posts</h3>
+                    <p id="totalPosts" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Miembro desde</h3>
+                    <p id="fechaRegistro" class="stat-date">-</p>
+                </div>
+            </div>
+            
+            <section class="profile-posts">
+                <h2>Mis Posts</h2>
+                <div id="profilePosts"></div>
+            </section>
+            
+            <div class="profile-acciones">
+                <button onclick="cambiarContrasena()" class="btn-warning">Cambiar Contraseña</button>
+                <button onclick="eliminarCuenta()" class="btn-danger">Eliminar Cuenta</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../JS/auth.js"></script>
+    <script src="../JS/storage.js"></script>
+    <script src="../JS/navbar.js"></script>
+    <script>
+        requireAuth();
+
+        const escapeHtml = (text) => {
+          const div = document.createElement("div");
+          div.textContent = text;
+          return div.innerHTML;
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const usuarioActual = getUsuarioActual();
+            const usuarios = getUsuarios();
+            const usuario = usuarios.find(u => u.usuario === usuarioActual);
+            const posts = getPostsPorUsuario(usuarioActual);
+            
+            // Mostrar info del perfil
+            const profileInfo = document.getElementById("profileInfo");
+            profileInfo.innerHTML = `
+                <div class="profile-header">
+                    <h1>👤 ${escapeHtml(usuarioActual)}</h1>
+                    <p class="profile-email">${escapeHtml(usuario.correo)}</p>
+                </div>
+            `;
+            
+            // Mostrar estadísticas
+            document.getElementById("totalPosts").textContent = posts.length;
+            document.getElementById("fechaRegistro").textContent = usuario.fechaRegistro || "Antes";
+            
+            // Mostrar posts del usuario
+            const profilePosts = document.getElementById("profilePosts");
+            
+            if (posts.length === 0) {
+                profilePosts.innerHTML = "<p class='no-posts'>Aún no has creado ningún post</p>";
+            } else {
+                profilePosts.innerHTML = posts.map(post => `
+                    <div class="profile-post-item">
+                        <h3>${escapeHtml(post.titulo)}</h3>
+                        <p class="post-date">📅 ${post.fecha}</p>
+                        <p class="post-preview">${escapeHtml(post.contenido.substring(0, 100))}...</p>
+                        <div class="post-item-acciones">
+                            <a href="./view-post.html?id=${post.id}" class="btn-secondary">Ver</a>
+                            <a href="./edit-post.html?id=${post.id}" class="btn-warning">Editar</a>
+                            <button onclick="eliminarPostPerfil(${post.id})" class="btn-danger">Eliminar</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+        });
+        
+        const cambiarContrasena = () => {
+            const nuevaContrasena = prompt("Ingresa tu nueva contraseña (mínimo 4 caracteres):");
+            if (nuevaContrasena === null) return;
+            
+            if (nuevaContrasena.length < 4) {
+                alert("La contraseña debe tener al menos 4 caracteres");
+                return;
+            }
+            
+            actualizarContrasena(getUsuarioActual(), nuevaContrasena);
+            alert("Contraseña actualizada exitosamente");
+        };
+        
+        const eliminarCuenta = () => {
+            const confirmacion = prompt('Escribe tu usuario para confirmar la eliminación de tu cuenta:');
+            if (confirmacion === getUsuarioActual()) {
+                eliminarUsuario(getUsuarioActual());
+                alert("Cuenta eliminada");
+                window.location.href = "../blog-auth/register.html";
+            } else if (confirmacion !== null) {
+                alert("Usuario incorrecto");
+            }
+        };
+        
+        const eliminarPostPerfil = (postId) => {
+            if (confirm("¿Estás seguro de que quieres eliminar este post?")) {
+                eliminarPost(postId);
+                location.reload();
+            }
+        };
+    </script>
+</body>
+</html>

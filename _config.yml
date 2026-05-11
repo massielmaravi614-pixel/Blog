@@ -1,0 +1,10 @@
+# Configuración de Jekyll para GitHub Pages
+
+# Tema (opcional)
+theme: jekyll-theme-cayman
+
+# Título del sitio
+title: Mi Blog Personal
+
+# Descripción
+description: Blog Personal con Autenticación y Gestión de Publicaciones
