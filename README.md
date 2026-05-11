@@ -54,6 +54,11 @@ Blog/
 - Navegador web moderno (Chrome, Firefox, Safari, Edge)
 - No requiere instalación de dependencias
 
+### GitHub Pages
+- Configura Pages en la rama `main` y publica desde la raíz.
+- Accede a tu sitio en `https://tu-usuario.github.io/Blog`.
+- Usa Live Server o un servidor local para evitar problemas de rutas relativas.
+
 ### Instalación
 
 1. Clona el repositorio:
